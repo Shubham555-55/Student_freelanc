@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>Admin Panel</h2>
+
+<h3>Users</h3>
+{% for u in users %}
+<p>{{u.username}}</p>
+{% endfor %}
+
+<h3>Jobs</h3>
+{% for j in jobs %}
+<p>{{j.title}}</p>
+{% endfor %}
+
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>👋 Welcome {{user.username}}</h2>
+
+<h3>Your Jobs</h3>
+
+{% for job in jobs %}
+<div class="job-card">
+
+<h3>{{job.title}}</h3>
+<p>{{job.description}}</p>
+<p>💰 ₹{{job.budget}}</p>
+<p>Status: {{job.status}}</p>
+<p>Payment: {{job.payment_status}}</p>
+
+<br>
+
+<a href="/applications/{{job.id}}" class="btn">👥 Applicants</a>
+<a href="/pay/{{job.id}}" class="btn">💳 Pay</a>
+<a href="/complete/{{job.id}}" class="btn">✅ Complete</a>
+
+</div>
+{% endfor %}
+
+{% endblock %}

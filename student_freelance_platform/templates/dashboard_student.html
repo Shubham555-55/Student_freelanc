@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>🎯 Available Jobs</h2>
+
+<div style="display:flex; flex-wrap:wrap;">
+{% for job in jobs %}
+<div class="job-card">
+
+<h3>{{ job.title }}</h3>
+<p>{{ job.description }}</p>
+<b>₹{{ job.budget }}</b>
+
+<br><br>
+<a href="/apply/{{job.id}}">Apply</a>
+
+</div>
+{% endfor %}
+</div>
+<h2>📊 My Applications</h2>
+
+{% for app in my_apps %}
+<div class="job-card">
+
+<p>Job ID: {{app.job_id}}</p>
+<p>Status: {{app.status}}</p>
+
+</div>
+{% endfor %}
+{% endblock %}

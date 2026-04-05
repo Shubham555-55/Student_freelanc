@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="form-container">
+<form method="POST" class="form-box" onsubmit="return validateForm()">
+
+<h2>Create Account 🚀</h2>
+
+{% if error %}
+<div class="error-box">{{ error }}</div>
+{% endif %}
+
+<input type="text" id="username" name="username" placeholder="Username" required>
+
+<input type="email" id="email" name="email" placeholder="Email" required onkeyup="checkEmail()">
+<small id="email-msg"></small>
+
+<input type="password" id="password" name="password" placeholder="Password" required onkeyup="checkPassword()">
+<div class="strength">
+    <div id="strength-bar"></div>
+</div>
+
+<select name="role">
+<option value="student">Student</option>
+<option value="client">Client</option>
+</select>
+
+<button class="btn">Register</button>
+
+</form>
+</div>
+
+{% endblock %}

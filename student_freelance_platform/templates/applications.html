@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>📥 Applications</h2>
+
+{% for app in apps %}
+<div class="job-card">
+
+<p>User ID: {{app.user_id}}</p>
+<p>Status: {{app.status}}</p>
+
+{% if app.status == "Pending" %}
+<a href="/accept/{{app.id}}" class="btn">✅ Accept</a>
+<a href="/reject/{{app.id}}" class="btn">❌ Reject</a>
+{% endif %}
+
+<a href="/chat/{{app.user_id}}">💬 Chat</a>
+
+</div>
+{% endfor %}
+
+{% endblock %}
